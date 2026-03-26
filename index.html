@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pat n Pet 🐾 | Yummy Dog Food</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base & Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Nunito', sans-serif; color: #5D4037; background-color: #FFF9F5; line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3 { font-family: 'Fredoka', sans-serif; }
+
+        /* Navigation */
+        nav {
+            position: fixed; top: 0; width: 100%; padding: 15px 50px; display: flex; justify-content: space-between;
+            align-items: center; background: rgba(255, 255, 255, 0.95); box-shadow: 0 4px 15px rgba(255, 182, 185, 0.3);
+            border-bottom: 3px dashed #FFB6B9; z-index: 1000;
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FF6B6B; font-size: 2.2rem; font-weight: bold; }
+        .nav-links { display: flex; align-items: center; }
+        .nav-links a { text-decoration: none; color: #5D4037; font-weight: 800; font-size: 1.1rem; margin-left: 20px; transition: color 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: #48C9B0; }
+        .cart-badge { background: #FF6B6B; color: white; padding: 2px 8px; border-radius: 20px; font-size: 0.9rem; margin-left: 5px; }
+
+        /* Video Hero Section */
+        .hero { position: relative; height: 90vh; width: 100%; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden; margin-top: 70px; border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        .hero video { position: absolute; top: 50%; left: 50%; min-width: 100%; min-height: 100%; width: auto; height: auto; transform: translateX(-50%) translateY(-50%); z-index: -2; object-fit: cover; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(93, 64, 55, 0.4); z-index: -1; }
+        .hero-content { z-index: 1; color: white; max-width: 800px; padding: 30px; background: rgba(255, 255, 255, 0.15); border-radius: 30px; backdrop-filter: blur(5px); border: 2px solid rgba(255,255,255,0.3); width: 90%; }
+        .hero-content h2 { font-size: 3.5rem; margin-bottom: 15px; text-shadow: 2px 2px 0px #FF6B6B; }
+        .hero-content p { font-size: 1.4rem; font-weight: 700; margin-bottom: 30px; }
+
+        /* Buttons */
+        .btn-primary { background-color: #48C9B0; color: white; padding: 15px 40px; text-decoration: none; font-size: 1.3rem; border-radius: 50px; font-family: 'Fredoka', sans-serif; box-shadow: 0 6px 0 #369b86; transition: all 0.1s ease; display: inline-block; cursor: pointer; border: none; text-align: center; }
+        .btn-primary:hover { transform: translateY(4px); box-shadow: 0 2px 0 #369b86; background-color: #3eb59e; }
+        .btn-add-to-cart { padding: 10px 30px; font-size: 1.1rem; width: 100%; margin-top: 15px; }
+
+        /* Standard Sections */
+        .content-section { padding: 80px 50px; text-align: center; }
+        .content-section h2 { font-size: 2.8rem; margin-bottom: 50px; color: #FF6B6B; }
+        .product-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        
+        .card { background: white; border-radius: 30px; overflow: hidden; box-shadow: 0 15px 25px rgba(255, 182, 185, 0.3); border: 4px solid #FFF0F0; transition: transform 0.3s ease; text-align: center; position: relative; }
+        .card:hover { transform: translateY(-10px); }
+        .card-img-wrapper { width: 100%; height: 250px; overflow: hidden; border-bottom: 4px dashed #FFF0F0; }
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+        .card-info { padding: 30px 20px; }
+        .card h3 { color: #5D4037; margin-bottom: 10px; font-size: 1.6rem; }
+        .card p { color: #8D6E63; margin-bottom: 20px; font-weight: 700; }
+        .benefit-tag { display: inline-block; background: #FFE2E2; color: #FF6B6B; padding: 8px 18px; border-radius: 20px; font-family: 'Fredoka', sans-serif; font-size: 1rem; margin-bottom: 15px; }
+        .cute-tap-instruction { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.9rem; color: #48C9B0; margin-top: 15px; display: block; text-decoration: underline; cursor: pointer; }
+
+        .nutrition-box { background: #FFF9F5; border-radius: 15px; padding: 10px; margin-bottom: 15px; font-size: 0.9rem; color: #5D4037; border: 2px dashed #FFDAB9; text-align: left; }
+        .nutrition-box span { display: block; margin-bottom: 4px; }
+        
+        .card-explanation { display: none; background: rgba(255, 255, 255, 0.98); padding: 20px; border-radius: 20px; overflow-y: auto; border: 4px solid #FFE2E2; margin-bottom: 15px; animation: popIn 0.3s ease forwards; }
+        @keyframes popIn { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .explanation-text { font-family: 'Fredoka', sans-serif; font-size: 1rem; color: #8D6E63; }
+
+        /* ABOUT US SECTION */
+        .about-section { padding: 80px 50px; background-color: #FFF9F5; }
+        .about-container { display: flex; align-items: center; max-width: 1000px; margin: 0 auto; gap: 40px; background: white; padding: 40px; border-radius: 40px; box-shadow: 0 15px 25px rgba(255, 182, 185, 0.3); border: 4px solid #FFF0F0; }
+        .about-text { flex: 1; text-align: left; }
+        .about-text h2 { color: #FF6B6B; font-size: 2.8rem; margin-bottom: 20px; }
+        .about-text p { font-size: 1.15rem; color: #8D6E63; margin-bottom: 15px; font-weight: 600; line-height: 1.8; }
+        .about-img { flex: 1; }
+        .about-img img { width: 100%; border-radius: 30px; transform: rotate(3deg); border: 6px dashed #FFB6B9; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+
+        /* SHOP SECTION SPECIFIC STYLING */
+        .shop-section { background-color: #FFF0F0; border-radius: 50px; margin: 40px 0; padding: 80px 50px; }
+        .price-tag { font-size: 1.8rem; color: #FF6B6B; font-family: 'Fredoka', sans-serif; margin-top: 10px; font-weight: bold; }
+        .size-badge { display: inline-block; background: white; color: #48C9B0; padding: 5px 15px; border-radius: 15px; font-family: 'Fredoka', sans-serif; font-size: 0.9rem; margin-bottom: 15px; border: 2px solid #48C9B0; }
+
+        /* Banners */
+        .catchy-banner { display: flex; align-items: center; background-color: #FFB6B9; color: white; padding: 0; overflow: hidden; margin: 40px 50px; border-radius: 40px; box-shadow: 0 10px 20px rgba(255, 182, 185, 0.4); }
+        .banner-text { flex: 1; padding: 60px; text-align: center; }
+        .banner-text h2 { font-size: 3rem; color: #FFF9F5; margin-bottom: 20px; text-shadow: 2px 2px 0px #FF6B6B; }
+        .banner-img { flex: 1; height: 400px; background-image: url('https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=800&q=80'); background-size: cover; background-position: center; border-left: 6px dashed white; }
+        
+        /* Cart Modal Styles */
+        .cart-modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(93, 64, 55, 0.6); z-index: 2000; display: none; justify-content: center; align-items: center; backdrop-filter: blur(5px); }
+        .cart-modal { background: #FFF9F5; width: 90%; max-width: 500px; border-radius: 30px; padding: 30px; border: 4px solid #FFB6B9; box-shadow: 0 20px 40px rgba(0,0,0,0.2); text-align: center; }
+        .cart-modal h2 { color: #FF6B6B; font-size: 2.5rem; margin-bottom: 20px; }
+        .cart-items-list { list-style: none; max-height: 200px; overflow-y: auto; margin-bottom: 20px; text-align: left; }
+        .cart-items-list li { background: white; padding: 10px 15px; border-radius: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; font-weight: bold; color: #5D4037; }
+        .cart-total { font-size: 1.8rem; color: #5D4037; font-family: 'Fredoka', sans-serif; margin-bottom: 20px; }
+        .close-cart-btn { background: #FFB6B9; color: white; border: none; padding: 8px 15px; border-radius: 15px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+
+        /* Footer */
+        footer { background-color: #5D4037; color: #FFF9F5; padding: 60px 20px; text-align: center; border-top-left-radius: 50px; border-top-right-radius: 50px; margin-top: 40px; }
+        footer h2 { color: #FFDAB9; margin-bottom: 15px; font-size: 2.5rem; }
+        .contact-info { display: flex; justify-content: center; flex-wrap: wrap; gap: 30px; margin-top: 35px; font-size: 1.2rem; }
+        .contact-info div { background: rgba(255,255,255,0.1); padding: 25px 35px; border-radius: 30px; min-width: 250px; border: 2px solid rgba(255,218,185,0.2); }
+        .contact-info strong { display: block; color: #FFB6B9; margin-bottom: 8px; font-family: 'Fredoka', sans-serif; font-size: 1.4rem; }
+        
+        /* ========================================= */
+        /* 📱 MOBILE RESPONSIVENESS (MEDIA QUERIES)  */
+        /* ========================================= */
+        @media (max-width: 900px) {
+            /* Adjust navigation for smaller screens */
+            nav { flex-direction: column; padding: 15px; gap: 15px; }
+            .nav-links { flex-wrap: wrap; justify-content: center; gap: 10px; }
+            .nav-links a { margin-left: 0; padding: 5px 10px; font-size: 1rem; background: #FFF0F0; border-radius: 15px; }
+            .hero { margin-top: 110px; } /* Push hero down so it isn't hidden by the thicker menu */
+        }
+
+        @media (max-width: 768px) {
+            /* Typography & Spacing adjustments */
+            .hero-content h2 { font-size: 2.4rem; }
+            .hero-content p { font-size: 1.1rem; }
+            .content-section, .about-section { padding: 50px 20px; }
+            .content-section h2 { font-size: 2.2rem; margin-bottom: 30px; }
+            
+            /* Shop Section Mobile Spacing */
+            .shop-section { margin: 20px 10px; padding: 50px 20px; border-radius: 30px; }
+            
+            /* Stack the About Us section */
+            .about-container { flex-direction: column; padding: 30px 20px; gap: 20px; }
+            .about-text h2 { font-size: 2.2rem; text-align: center; }
+            .about-img img { transform: rotate(0deg); } /* Remove tilt on mobile for better fit */
+            
+            /* Stack the Catchy Banner */
+            .catchy-banner { flex-direction: column; margin: 30px 20px; border-radius: 30px; }
+            .banner-text { padding: 40px 20px; }
+            .banner-text h2 { font-size: 2.2rem; }
+            .banner-img { width: 100%; height: 250px; border-left: none; border-top: 6px dashed white; }
+            
+            /* Footer adjustments */
+            footer { padding: 40px 20px; margin-top: 20px; border-top-left-radius: 30px; border-top-right-radius: 30px; }
+            .contact-info { flex-direction: column; align-items: center; gap: 15px; }
+            .contact-info div { width: 100%; text-align: center; }
+            
+            /* Cart Mobile adjustment */
+            .cart-modal { padding: 20px; }
+            .cart-modal h2 { font-size: 1.8rem; }
+        }
+
+        @media (max-width: 480px) {
+            /* Extra tweaks for very small phones */
+            .product-grid { grid-template-columns: 1fr; }
+            .card-img-wrapper { height: 220px; }
+            .hero-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">🐾 Pat n Pet</a>
+        <div class="nav-links">
+            <a href="#blends">Meet the Blends</a>
+            <a href="#about">Our Story</a>
+            <a href="#shop">Shop Now</a>
+            <a href="#contact">Say Hello!</a>
+            <a id="cart-nav-btn" style="background: #FF6B6B; color: white;">🛒 Cart <span class="cart-badge" id="cart-count">0</span></a>
+        </div>
+    </nav>
+
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal">
+            <h2>Your Yummy Cart 🛒</h2>
+            <ul class="cart-items-list" id="cart-items"></ul>
+            <div class="cart-total">Total: $<span id="cart-total-price">0.00</span></div>
+            <button class="btn-primary btn-checkout" onclick="checkout()" style="width: 100%;">Checkout 🐾</button>
+            <button class="close-cart-btn" id="close-cart-btn">Keep Shopping</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <video autoplay loop muted playsinline>
+            <source src="Pet_Food_Commercial_Video_Request_1.mp4" type="video/mp4">
+        </video>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h2>Fuel Their Next Adventure 🐶</h2>
+            <p>100% human-grade ingredients, vet-approved formulas, and zero fillers. Watch them thrive!</p>
+            <a href="#blends" class="btn-primary">Shop the Collection</a>
+        </div>
+    </section>
+
+    <section id="blends" class="content-section">
+        <h2>Meet the Blends 🐾</h2>
+        <div class="product-grid">
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?auto=format&fit=crop&w=600&q=80" alt="Smiling Active Retriever">
+                </div>
+                <div class="card-info">
+                    <h3>The Heritage Blend</h3>
+                    <p>Packed with iron-rich beef and sweet potatoes to fuel all-day park zoomies and build strong muscles!</p>
+                    <span class="benefit-tag">💪 Big Muscles & Energy</span>
+                    <div class="nutrition-box">
+                        <span><strong>🥩 Ingredients:</strong> 400g Beef, 150g Sweet Potato, 50g Kale.</span>
+                        <span><strong>🔥 Calories:</strong> 340 kcal / cup</span>
+                    </div>
+                    <span class="cute-tap-instruction" onclick="toggleExplanation('exp1')">(Tappy-Tap for a Cute Moment! 💗)</span>
+                    <div id="exp1" class="card-explanation">
+                        <p class="explanation-text">"Oh my gosh, you should have seen me! The moment I got my huge zoomies surge after dinner, I felt invincible! Ready to race you around the park? ⚡"</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?auto=format&fit=crop&w=600&q=80" alt="Black Pug with Worry Eyes">
+                </div>
+                <div class="card-info">
+                    <h3>Ocean’s Bounty</h3>
+                    <p>A soothing, allergy-friendly feast of wild salmon. Watch their coat shimmer like the ocean after just a few bowls!</p>
+                    <span class="benefit-tag">✨ Shiny & Soft Coats</span>
+                    <div class="nutrition-box">
+                        <span><strong>🐟 Ingredients:</strong> 350g Wild Salmon, 100g Blueberries, 150g Brown Rice.</span>
+                        <span><strong>🔥 Calories:</strong> 310 kcal / cup</span>
+                    </div>
+                    <span class="cute-tap-instruction" onclick="toggleExplanation('exp2')">(Tappy-Tap for a Cute Moment! 💗)</span>
+                    <div id="exp2" class="card-explanation">
+                        <p class="explanation-text">"Excuse my worry-eyes, my tum-tum has never felt so calm, and my coat has never been so huggable! ✨"</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1591160690555-5debfba289f0?auto=format&fit=crop&w=600&q=80" alt="Adorable Golden Puppy">
+                </div>
+                <div class="card-info">
+                    <h3>Puppy Power-Up</h3>
+                    <p>Bite-sized kibbles of brain-boosting chicken and grains, perfectly tailored for your growing little genius.</p>
+                    <span class="benefit-tag">🧠 Smart Brains</span>
+                    <div class="nutrition-box">
+                        <span><strong>🍗 Ingredients:</strong> 450g Fresh Chicken, 100g Quinoa, 50g Carrots.</span>
+                        <span><strong>🔥 Calories:</strong> 380 kcal / cup</span>
+                    </div>
+                    <span class="cute-tap-instruction" onclick="toggleExplanation('exp3')">(Tappy-Tap for a Cute Moment! 💗)</span>
+                    <div id="exp3" class="card-explanation">
+                        <p class="explanation-text">"I'm just a little fluffball! Every meal helps me solve new puzzles and learn how to say 'treat please'! 🧠"</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="catchy-banner">
+        <div class="banner-text">
+            <h2>No "Mystery Meats." Ever. 🦴</h2>
+            <p style="font-size: 1.3rem; font-weight: 700; line-height: 1.8;">If we wouldn't eat it, we wouldn't feed it to them. Experience vibrant vitality, healthier tummies, and a noticeably shinier coat in just 14 days!</p>
+        </div>
+        <div class="banner-img"></div>
+    </section>
+
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <div class="about-text">
+                <h2>Our Story 📖</h2>
+                <p>It all started in a tiny kitchen with a very picky pup named Pat. No matter what we brought home from the pet store, Pat would just turn up his nose or end up with a rumbly tummy.</p>
+                <p>We realized that if we wouldn't eat processed "mystery meats," our best friends shouldn't have to either. We started slow-roasting real beef, fresh vegetables, and ancient grains right at home.</p>
+                <p>Soon, Pat had endless energy, a wildly shiny coat, and a wagging tail at every mealtime. <strong>Pat n Pet</strong> was born out of love, to share that exact same vibrant vitality with your furry family members!</p>
+            </div>
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1581337204873-ef36aa186caa?auto=format&fit=crop&w=600&q=80" alt="Dog looking lovingly at owner">
+            </div>
+        </div>
+    </section>
+
+    <section id="shop" class="content-section shop-section">
+        <h2>Shop Now 🛒</h2>
+        <div class="product-grid">
+            
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=600&q=80" alt="Healthy dog food bowl">
+                </div>
+                <div class="card-info">
+                    <h3>The Heritage Blend</h3>
+                    <span class="size-badge">📦 The Mighty Mastiff Sack (15 lbs)</span>
+                    
+                    <div class="price-tag">$24.99</div>
+                    <button class="btn-primary btn-add-to-cart" onclick="addToCart('Heritage Blend', 24.99)">Add to Cart 🛒</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1596492784531-6e6eb5ea9993?auto=format&fit=crop&w=600&q=80" alt="Premium dog kibble">
+                </div>
+                <div class="card-info">
+                    <h3>Ocean’s Bounty</h3>
+                    <span class="size-badge">🐟 The Sleek Swimmer Bag (10 lbs)</span>
+
+                    <div class="price-tag">$28.99</div>
+                    <button class="btn-primary btn-add-to-cart" onclick="addToCart('Ocean’s Bounty', 28.99)">Add to Cart 🛒</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1568644396922-5c3bfae12521?auto=format&fit=crop&w=600&q=80" alt="Bowl of puppy food">
+                </div>
+                <div class="card-info">
+                    <h3>Puppy Power-Up</h3>
+                    <span class="size-badge">🍼 The Bouncy Pup Pouch (5 lbs)</span>
+
+                    <div class="price-tag">$22.99</div>
+                    <button class="btn-primary btn-add-to-cart" onclick="addToCart('Puppy Power-Up', 22.99)">Add to Cart 🛒</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <h2>Let's Get In Touch! 💌</h2>
+        <p style="font-size: 1.2rem;">Questions? We’re all ears. Reach out to our pet nutrition experts.</p>
+        <div class="contact-info">
+            <div><strong>Email Us</strong> hello@patnpet.com</div>
+            <div><strong>Call Us</strong> 010-4008-4585</div>
+            <div><strong>Visit Us</strong> 서울 관악구</div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleExplanation(id) {
+            const explanation = document.getElementById(id);
+            if (explanation.style.display === 'block') { explanation.style.display = 'none'; } 
+            else { document.querySelectorAll('.card-explanation').forEach(el => el.style.display = 'none'); explanation.style.display = 'block'; }
+        }
+
+        let cart = [];
+        let total = 0;
+
+        function addToCart(productName, price) {
+            cart.push({ name: productName, price: price });
+            total += price;
+            updateCartUI();
+            alert("Yay! 🐶 Added " + productName + " to your cart!");
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-total-price').innerText = total.toFixed(2);
+            const cartList = document.getElementById('cart-items');
+            cartList.innerHTML = ''; 
+            cart.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span>${item.name}</span> <span>$${item.price.toFixed(2)}</span>`;
+                cartList.appendChild(li);
+            });
+        }
+
+        const modal = document.getElementById('cart-modal');
+        document.getElementById('cart-nav-btn').onclick = function() { modal.style.display = 'flex'; }
+        document.getElementById('close-cart-btn').onclick = function() { modal.style.display = 'none'; }
+        window.onclick = function(event) { if (event.target == modal) { modal.style.display = "none"; } }
+
+        function checkout() {
+            if(cart.length === 0) alert("Your cart is empty! Add some yummy treats first! 🐕");
+            else { alert("Thank you for your order! 🎉\n\n(Demo checkout complete!)"); cart = []; total = 0; updateCartUI(); modal.style.display = 'none'; }
+        }
+    </script>
+</body>
+</html>
